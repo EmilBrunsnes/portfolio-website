@@ -12,27 +12,16 @@ tools: [Fusion 360, 3D printing, Laser cutting, Pygame, Adobe Express]
 
 ---
 import Figure from '../../components/media/Figure.astro';
-import codesign from '../../assets/projects/canvas/Co-design 2.jpg';
-import render from '../../assets/projects/canvas/final render.png';
-import stickynotes from '../../assets/projects/canvas/stickynotes.jpg';
-import gif from '../../assets/projects/canvas/gif.mp4';
-import explodedRender from '../../assets/projects/canvas/exploded.png';
+import Shot from '../../components/media/Shot.astro';
 import Video from '../../components/media/Video.astro';
 
-{/* To add an image, put it in src/assets/projects/canvas/, import it at the top, e.g.
-    import door from '../../assets/projects/canvas/door.jpg';
-    then replace the IMAGE comment with:
-    <Figure src={door} alt="What the photo shows" caption="Your handwritten-style caption" /> */}
-
-{/* OPENING (to write): 2–3 sentences saying what the Canvas is before the journey starts. */}
 The Canvas is a wall-sized collaborative artwork where each user can change up to 5 pixels, and earn more pixels by spending more time studying. It aims to reduce stress and encourage people to collaborate.
 
-## Choosing our direction
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Choosing our direction">
 
 Our initial observations focused on movement through campus, finding that people often struggle with doors around campus (61 of 111 people failed with one specific door). But we reached a dead end. In our first round of interviews, no one we talked to cared much about movement, so we decided to focus on the frustration and stress associated with moving through campus.
 
-{/* IMAGE: the door you observed */}
-
+</Shot>
 ## Focusing on stress
 
 I suggested that we use focus groups for our next round of research. This paid off: students were able to bounce ideas off each other, leading to our key finding that students struggle to separate work from relaxation. However, we got some repeated answers due to groupthink.
@@ -43,7 +32,7 @@ I suggested that we use focus groups for our next round of research. This paid o
 
 To get a picture of what students were thinking, a teammate and I stood on campus with sticky notes and a big cardboard board, and asked people to write what they were thinking. 40% of responses mentioned school and work.
 
-<Figure src={stickynotes} alt="Emil Brunsnes asking someone to write their thoughts on a sticky note" caption="15:43 Sherfield Walkway, Imperial College" />
+<Figure src= "canvas/stickynotes.jpg" alt="Emil Brunsnes asking someone to write their thoughts on a sticky note" caption="15:43 Sherfield Walkway, Imperial College" />
 
 ## Do students disconnect?
 
@@ -61,7 +50,7 @@ We came up with three ideas: a "portal" that let students communicate publicly a
 
 Some of my teammates and I ran codesign sessions with students. From these, we decided to focus on the collaborative art game, and gained the key insight that we should link the game to time spent studying.
 
-<Figure src={codesign} alt="A codesigning session" caption="Codesign session" />
+<Figure src="canvas/Co-design 2.JPG" alt="A codesigning session" caption="Codesign session" />
 
 ## Public low-fidelity prototyping
 
@@ -73,7 +62,7 @@ First, we tried the prototype ourselves, and found that we should limit each per
 
 I led the mechanical design for the project. An internal test between a joystick and individual buttons found that we preferred each pixel being its own button. My design placed an LED strip over multiplexed buttons within a frame. Using an LED strip allowed us to control the whole grid with only one data pin, and the buttons gave a satisfying, tactile click.
 
-<Figure src={explodedRender} alt="A 3D render of the prototype" caption="Render" />
+<Figure src="canvas/exploded.png" alt="A 3D render of the prototype" caption="Render" />
 
 ## Mistakes
 
@@ -84,7 +73,7 @@ My core mistake was not considering assembly and manufacturing. While the idea w
 
 We had the opportunity to test the idea en masse at the Great Exhibition Road Festival. I created a Pygame game that tested the core idea (though without the tactile element), and we confirmed that people, especially children, found the game fun.
 
-<Video src="/videos/canvas/hcdVideo.mp4" caption="Pygame demo at GERF" />
+<Video src="/videos/canvas/hcdVideo.mp4" caption="Pygame demo at GERF" loop/>
 
 ## Final codesign
 

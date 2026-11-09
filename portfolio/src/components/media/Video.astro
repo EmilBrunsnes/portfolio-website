@@ -1,7 +1,11 @@
 ---
-const { src, caption, poster } = Astro.props;
+const { src, caption, poster, loop = false } = Astro.props;
 ---
 <figure>
-  <video src={src} poster={poster} autoplay muted loop playsinline controls></video>
+  {loop ? (
+    <video src={src} poster={poster} autoplay muted loop playsinline></video>
+  ) : (
+    <video src={src} poster={poster} controls preload="metadata" playsinline></video>
+  )}
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
