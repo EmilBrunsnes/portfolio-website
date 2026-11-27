@@ -1,6 +1,17 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/projects/**/*.{jpg,jpeg,png,webp}'
+);
+
 const { src, alt, caption } = Astro.props;
+const path = `/src/assets/projects/${src}`;
+if (!images[path]) {
+  throw new Error(`Figure: can't find image "${src}" in src/assets/projects/`);
+}
+const image = (await images[path]()).default;
 ---
 <figure>
   <Image src={src} alt={alt} />

@@ -1,0 +1,114 @@
+---
+title: "Guitar trainer"
+tagline: "A guitar that knows what you're playing and teaches you to be better"
+cover: ../../assets/posters/guitar-trainer.jpg
+order: 4
+year: 2025
+highlight: "A* grade"
+role: role: "Solo: research, electronics, software, CAD, manufacture"
+tools: [Fusion 360, ESP32, Arduino, Python, Laser cutting, CNC routing]
+---
+import Figure from '../../components/media/Figure.astro';
+import Shot from '../../components/media/Shot.astro';
+import Video from '../../components/media/Video.astro';
+
+This was my Design & Technology A-level project. It's a guitar that uses fret-string contacts as switches to understand what you're playing, and then uses LEDs under each fret to give you feedback.
+This page is extremely brief - the real portfolio is over 150 pages!
+
+{/* VIDEO — the guitar lighting up a chord and someone playing along. Put it as early as possible. */}
+{/* <Video src="/videos/guitar-trainer/[file].mp4" caption="[...]" loop /> */}
+
+
+{/* 1. THE PROBLEM — who it's for (Mitch, a beginner), what's hard about learning chords,
+       and the key target: show the chord and detect mistakes in under 400 ms.
+       IMAGE: Mitch playing, or your design brief/stakeholder page. */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+My primary user was Mitch, a beginner guitarist. Beginner guitarists spend a long time learning chord shapes. You need to remember many shapes and be able to switch between them quickly, so this is a daunting task for a beginner who can barely hold the strings down!
+The final goal of the project was to be able to show a chord and detect mistakes, all in under 400ms (which was determined by the bpm of songs that Mitch was learning.) 
+
+</Shot>
+
+
+{/* 2. THE DEAD END — measuring string resistance: ~1 Ω strings, amplifiers, current mirror,
+       AD620, then the "strings act as antennas" noise problem, and why you stopped.
+       IMAGE: the resistance experiment (NEA part 1, p.28) or amplifier setup (p.35). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+Knowing which fret the user is pressing was the main challenge. My idea was to measure the resistance of the string between the bridge (where the string originates from on the body) and the frets. That way I would only need 6 analogue inputs to measure every single fret.
+//
+Sadly, this didn't work. Guitar strings are only about 1 ohm from end to end, and act as antennas so pick up noise. I tried for a while to make it work - voltage dividers to op-amps to Wheatstone bridges to a current mirror. Unfortunately, the noise was too much and I had to move on.
+
+</Shot>
+
+
+{/* 3. THE BREAKTHROUGH — focus group → frets as switches, proof on the laser-cut test neck,
+       then multiplexing strings and frets.
+       IMAGE: the laser-cut test neck with copper tape (p.33). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+My next idea was to use each fret and string as a switch. I tested this idea on a laser cut board with copper tape as frets. To make it work with 6 strings, I used multiplexing. It worked very well.
+
+</Shot>
+
+
+{/* 4. MAKING IT WORK ON A REAL GUITAR — strings shorting through the metal bridge,
+       the new ABS bridge, and what FEA told you.
+       IMAGE: the bridge CAD/FEA result or the printed bridge on the guitar (p.40–42). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+Part of my user requirements were to make the trainer into a real guitar. One issue is that guitar bridges are metal, which would short all my strings together. 
+After failing to insulate the strings, I decided to make a custom bridge out of plastic. //
+This was an engineering challenge; guitar strings exert about 150N of force on the bridge. To test my design, I ran an FEA simulation in Fusion 360 to see if the bridge would hold. //
+After a few weeks, the 3D printed bridge was creeping and was dangerously close to failing. A ceramic bridge wouldn't creep but could explode and catapult ceramic shards if dropped, so I opted for oak instead. //
+I generated the toolpath and routed the bridge out.
+
+</Shot>
+
+
+{/* 5. DISPLAY AND SOFTWARE — LED strips under the fingerboard, loading songs from Guitar Pro
+       files (the hex trick for frets above 9), running out of Arduino memory → ESP32.
+       IMAGE: the first neck lighting up a chord (p.47–49). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+At this point in the project, I was planning to retrofit the system onto a real guitar. So fitting the LED strips was a challenge - they had to be under 1mm tall to fit under the frets. //
+After a few iterations, I designed a custom PCB that would be thin enough to slide under. Unfortunately, my school's supplier was too expensive. I decided to build a small neck prototype with LEDs shining through 3D-printed plastic.
+//
+
+</Shot>
+
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+To load songs in easily I wrote software that was compatible with Guitar Pro, a tab-writing program. This was easily done with a library called pyGuitarPro, but I needed a few tricks such as storing frets in hexadecimal so I could use 1 character to store up to 16 frets.
+//
+At this point I reached the memory limitations of Arduino, and switched to an ESP32. 
+
+</Shot>
+
+{/* 6. BUILDING IT — etched PCB, CNC-routed body, neck changes after your guitar teacher's feedback.
+       IMAGES: PCB (p.55–56) and CNC routing (p.60–61). Two images → use a Pair or two Shots. */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+
+
+</Shot>
+
+
+{/* 7. RESULT — requirements met (<400 ms), fastest display (25 ms), storage (8,511 note changes
+       per song), and what testers said.
+       IMAGE: final photo (NEA part 2, p.34). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+
+
+</Shot>
+
+
+{/* 8. B-SIDE — 2–3 honest sentences: weight, bowed neck, lifting bridge, sharp fret ends,
+       unintuitive chord shapes, £82.59 cost vs £30 target — and what you'd change.
+       IMAGE (optional): the lifted bridge or bowed neck (part 2, p.38). */}
+<Shot src="guitar-trainer/[image].jpg" alt="[...]" caption="[...]" title="[...]">
+
+
+
+</Shot>

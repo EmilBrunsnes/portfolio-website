@@ -1,0 +1,61 @@
+---
+title: Hand controlled RC car
+tagline: An RC car controlled by your hand movements
+cover: ../../assets/posters/rc-car.jpg
+order: 3
+year: 2026
+highlight: "A* grade "
+role: Mechanical design, sensing and wireless connection software
+team: Team of 2
+tools: [Fusion 360, 3D printing, micropython, ESP32]
+
+
+---
+import Figure from '../../components/media/Figure.astro';
+import Shot from '../../components/media/Shot.astro';
+import Video from '../../components/media/Video.astro';
+
+Developed for our final electronics project, the RC-car is a remote controlled car controlled by the orientation of your hand.
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Context">
+
+For our electronics coursework, we had the choice of competing in an RC car race or designing an electronics project. We decided to do both!
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "CAD">
+
+I designed the car for 3D printing. We only had a few days to develop the car, so I opted for a very simple, easy to maintain design.
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Sensor fusion">
+
+We used an IMU to sense the controller's orientation. An IMU contains both an accelerometer and a gyroscope. Gyroscopes are smooth and responsive, but drift over time. Accelerometers measure acceleration so don't drift, but are very noisy and subject to vibration.
+I wrote an embedded complementary filter to combine the best of both worlds.
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Connectivity">
+
+Compared to Bluetooth or Wi-Fi, ESP-NOW is extremely low latency and doesn't require pairing. To minimise latency, I did all processing onboard the controller so I only had to transmit 2 numbers.
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "The controller">
+
+Me and my partner have very differently sized hands! To account for this, I designed the controller with an adjustable screw mechanism to fit a wide array of hand shapes.
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Motor control">
+
+My partner covered the motor control. He implemented a differential steering algorithm, which simplified the mechanical design as we didn't need a steering column.
+
+</Shot>
+
+<Shot src = "canvas/baddoor.jpg" alt = "A poorly designed door" caption = "55% of people trying this door got it wrong" title = "Result">
+
+We didn't place in the race. Our car was very easy to steer and control, but unlike other teams we used cheap DC motors and didn't overvolt them. Despite this, the car worked perfectly with no issues.
+
+</Shot>
